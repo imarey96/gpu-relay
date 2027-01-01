@@ -11,6 +11,24 @@ Send a prompt such as *"Draw a lighthouse, then check the picture and write a ca
 
 Everything runs in one pod on k3s. Each model is a child process (`llama-server` or a `diffusers` server), so ending the process frees its VRAM.
 
+## Example
+
+One prompt, three models, 33 seconds on an RTX 4080:
+
+> Write a short visual description of a lighthouse at dusk, draw it, then look at the finished picture and tell me what you see in it.
+
+**1. Qwen3 8B wrote the description**
+
+> A lighthouse stands solitary on a cliff at dusk, its red light piercing the gathering dark. The sky is a blend of oranges and purples, waves crash below, and mist curls around its base, creating a quiet, mysterious atmosphere.
+
+**2. SDXL drew it**
+
+<img src="docs/lighthouse.jpg" width="480" alt="Painting of a lighthouse on a rocky cliff at dusk, with waves breaking below under an orange and purple sky">
+
+**3. Qwen3-VL 8B looked at the picture**
+
+> I see a dramatic, painterly scene at dusk. A tall, dark lighthouse stands proudly on the edge of a steep, rocky cliff, its lantern room glowing warmly against the twilight. The sky is ablaze with fiery oranges and deep purples, with a large, soft sun low on the horizon. Below, the ocean reflects this fiery glow, its waves crashing powerfully against the cliff face, sending up plumes of white spray that blend with the misty atmosphere. The cliff itself is rugged and imposing, with layers of rock illuminated by the sunset. In the distance, a faint silhouette of a ship is visible on the water, and a few birds are silhouetted against the vibrant sky. The overall mood is one of awe and solitude, capturing the raw beauty and power of the coast at twilight.
+
 ## Requirements
 
 Windows with WSL2, Docker Desktop, an NVIDIA GPU and about 80 GB of free disk. Built for a 16 GB card.
