@@ -1,0 +1,10 @@
+accelerate==1.16.0
+diffusers==0.44.0
+fastapi==0.170.9
+huggingface_hub
+pillow
+python-multipart
+requests
+torch==2.16.0
+transformers==5.27.1
+uvicorn

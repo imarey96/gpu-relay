@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-relay
+spec:
+  replicas: 1
+  # One GPU: the old pod must release it before the new one can start.
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: gpu-relay}}
+  template:
+    metadata:
+      labels: {app: gpu-relay}
+    spec:
+      runtimeClassName: nvidia
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      initContainers:
+        - name: download-models
+          image: gpu-relay:dev
+          command: [/srv/venv/bin/python, -m, app.download]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: models, mountPath: /models}
+            - {name: registry, mountPath: /config}
+      containers:
+        - name: gpu-relay
+          image: gpu-relay:dev
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 20, timeoutSeconds: 10, failureThreshold: 6}
+          resources:
+            requests: {cpu: "1", memory: 4Gi}
+            limits: {nvidia.com/gpu: 1}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: registry, mountPath: /config}
+            - {name: data, mountPath: /data}
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
+        - {name: data, persistentVolumeClaim: {claimName: data}}
+        - {name: registry, configMap: {name: model-registry}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gpu-relay
+spec:
+  selector: {app: gpu-relay}
+  ports: [{port: 80, targetPort: 8080}]

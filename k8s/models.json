@@ -1,0 +1,38 @@
+{
+  "qwen3-8b": {
+    "runtime": "llama",
+    "rank": {"text": 10, "code": 5},
+    "vram_mb": 6500,
+    "repo": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "files": ["Qwen3-8B-Q4_K_M.gguf"],
+    "model": "Qwen3-8B-Q4_K_M.gguf"
+  },
+  "qwen2.5-coder-14b": {
+    "runtime": "llama",
+    "rank": {"code": 10},
+    "vram_mb": 10800,
+    "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "revision": "d0a692ef765eefbf2fabb130b3cb2e8917e3d225",
+    "files": ["qwen2.5-coder-14b-instruct-q4_k_m.gguf"],
+    "model": "qwen2.5-coder-14b-instruct-q4_k_m.gguf"
+  },
+  "qwen3-vl-8b": {
+    "runtime": "llama",
+    "rank": {"vision": 10},
+    "vram_mb": 8500,
+    "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+    "revision": "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+    "files": ["Qwen3VL-8B-Instruct-Q4_K_M.gguf", "mmproj-Qwen3VL-8B-Instruct-F16.gguf"],
+    "model": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+    "mmproj": "mmproj-Qwen3VL-8B-Instruct-F16.gguf"
+  },
+  "sdxl-base": {
+    "runtime": "diffusers",
+    "rank": {"image": 10},
+    "vram_mb": 8700,
+    "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "files": ["model_index.json", "scheduler/*", "tokenizer/*", "tokenizer_2/*", "*/config.json", "text_encoder/model.fp16.safetensors", "text_encoder_2/model.fp16.safetensors", "unet/diffusion_pytorch_model.fp16.safetensors", "vae/diffusion_pytorch_model.fp16.safetensors"]
+  }
+}

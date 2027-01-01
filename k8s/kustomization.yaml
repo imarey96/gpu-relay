@@ -1,0 +1,9 @@
+namespace: gpu-relay
+resources:
+  - namespace.yaml
+  - storage.yaml
+  - app.yaml
+configMapGenerator:
+  # The generated name contains a content hash, so editing models.json rolls the pod.
+  - name: model-registry
+    files: [models.json]
