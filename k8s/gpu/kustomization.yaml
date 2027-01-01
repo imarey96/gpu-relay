@@ -1,0 +1,8 @@
+# Cluster-wide GPU support: applied once by scripts/install-k3s.sh.
+resources:
+  - runtimeclass.yaml
+  - https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.20.2/deployments/static/nvidia-device-plugin.yml
+patches:
+  - target: {kind: DaemonSet, name: nvidia-device-plugin-daemonset}
+    patch: |
+      - {op: add, path: /spec/template/spec/runtimeClassName, value: nvidia}
